@@ -23,7 +23,12 @@ export const projects: { n: string; title: string; text: string; items: Item[] }
 
 export const stripOrder = ["hy1", "mi2", "ob1", "mi1", "ob4", "hy2", "mi3", "ob2", "ob3"];
 
-export const reels = ["CX1WaojF4FU", "CXOpfM6F2KK", "CWJk3GDFX8Y"];
+// Capas dos reels em public/reels. Troque por frames em maior resolução quando houver.
+export const reels = [
+  { id: "CX1WaojF4FU", cover: "/reels/r1.jpg", alt: "Copo com cobertura de chocolate e etiqueta Açaí da Barra" },
+  { id: "CXOpfM6F2KK", cover: "/reels/r2.jpg", alt: "Caixa com quatro donuts de coberturas variadas" },
+  { id: "CWJk3GDFX8Y", cover: "/reels/r3.jpg", alt: "Vinícius Raymond segurando um microfone em um galpão" },
+];
 
 export const services = {
   Fotografia: ["Publicidade e comercial", "Institucional e corporativa", "Retrato profissional", "Eventos e documental", "Produto e marca", "Urbana e cultural"],

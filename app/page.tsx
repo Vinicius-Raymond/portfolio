@@ -59,9 +59,9 @@ export default function Home() {
       <section id="video" className="sec" data-name="Vídeo">
         <div className="head" style={{ marginBottom: 0 }}><h2 className="hd">Vídeo</h2><p style={{ color: "var(--gray)", maxWidth: "34ch" }}>Reels em formato vertical. Abrem no Instagram.</p></div>
         <div className="reels">
-          {reels.map((id, i) => (
-            <a key={id} className="reel" href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noopener noreferrer" data-c="assistir" aria-label={`Assistir reel ${i + 1} no Instagram`}>
-              <div className="play">{play}</div><small><span>Reel 0{i + 1}</span><span>Instagram ↗</span></small>
+          {reels.map((r, i) => (
+            <a key={r.id} className="reel" href={`https://www.instagram.com/reel/${r.id}/`} target="_blank" rel="noopener noreferrer" data-c="assistir" aria-label={`Assistir reel ${i + 1} no Instagram`}>
+              <Image src={r.cover} alt={r.alt} fill sizes="(max-width:760px) 68vw, 30vw" /><div className="play">{play}</div><small><span>Reel 0{i + 1}</span><span>Instagram ↗</span></small>
             </a>
           ))}
         </div>
