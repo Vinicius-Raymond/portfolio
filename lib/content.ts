@@ -1,0 +1,40 @@
+export const site = {
+  name: "Vinícius Raymond",
+  phone: "5511972750889",
+  phoneLabel: "(11) 97275-0889",
+  email: "viniciusraymond97@gmail.com",
+  instagram: "viniciusraymond97",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+};
+
+export const wa = (text = "Olá, Vinícius! Vi seu portfólio e gostaria de conversar sobre um projeto.") =>
+  `https://wa.me/${site.phone}?text=${encodeURIComponent(text)}`;
+
+// Para adicionar fotos: inclua em lib/photos.ts e referencie aqui (classes: f = largura total; a1 3:2, a2 4:5, a3 2:1).
+export type Item = { k: string; cls: string; pos?: string };
+export const projects: { n: string; title: string; text: string; items: Item[] }[] = [
+  { n: "01", title: "Esporte & fitness", text: "Hyrox Training Club. Movimento, esforço e a energia do treino coletivo.",
+    items: [{ k: "hy1", cls: "f a1" }, { k: "hy2", cls: "f a1" }] },
+  { n: "02", title: "Eventos & moda", text: "Miss Marília Fashion Week SP 2026 e outros desfiles. Luz de palco e emoção ao vivo.",
+    items: [{ k: "mi1", cls: "f a1" }, { k: "mi2", cls: "a2" }, { k: "mi3", cls: "a2" }] },
+  { n: "03", title: "Obras & institucional", text: "Registro de obra em ambiente comercial: estrutura, trabalho e a cidade ao redor.",
+    items: [{ k: "ob3", cls: "f a3" }, { k: "ob1", cls: "a1" }, { k: "ob2", cls: "a1" }, { k: "ob4", cls: "f a1", pos: "50% 40%" }] },
+];
+
+export const stripOrder = ["hy1", "mi2", "ob1", "mi1", "ob4", "hy2", "mi3", "ob2", "ob3"];
+
+export const reels = ["CX1WaojF4FU", "CXOpfM6F2KK", "CWJk3GDFX8Y"];
+
+export const services = {
+  Fotografia: ["Publicidade e comercial", "Institucional e corporativa", "Retrato profissional", "Eventos e documental", "Produto e marca", "Urbana e cultural"],
+  Videografia: ["Vídeos publicitários", "Institucional e corporativo", "Cobertura de eventos", "Documental e observacional", "Conteúdo para redes sociais", "Storytelling de marca"],
+};
+
+// Cargos e períodos só onde constam no currículo. Complete os demais quando o Vinícius confirmar.
+export const companies = [
+  { name: "TV TEM", logo: "/logos/tem.png", meta: "2022" },
+  { name: "Solutudo", logo: "/logos/solutudo.png", meta: "2021 – 2022" },
+  { name: "APA Espaço Potencial", logo: "/logos/apa.png", meta: "" },
+  { name: "FAIP Marília/SP", logo: "/logos/faip.png", meta: "" },
+];
+export const otherCompanies = "Também: Jornal O Dia (2019) e Diocese de Marília (2020 – 2021).";

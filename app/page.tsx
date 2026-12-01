@@ -1,0 +1,122 @@
+import Image from "next/image";
+import { photos } from "@/lib/photos";
+import { site, wa, projects, stripOrder, reels, services, companies, otherCompanies } from "@/lib/content";
+import Lightbox from "@/components/Lightbox";
+import ContactForm from "@/components/ContactForm";
+
+const flat = projects.flatMap((p) => p.items);
+const play = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" /></svg>;
+const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: "Fotógrafo e videomaker", telephone: "+" + site.phone, email: site.email, url: site.url, areaServed: "Estado de São Paulo, Brasil", sameAs: [`https://instagram.com/${site.instagram}`] };
+
+export default function Home() {
+  return (
+    <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <section id="hero" data-name="Início" aria-label="Abertura">
+        <div className="world">
+          <div className="txt">
+            <div>
+              <p className="eyebrow">Fotógrafo &amp; videomaker · São Paulo</p>
+              <h1 className="hd"><span>Vinícius</span><span className="o">Raymond</span></h1>
+            </div>
+            <p className="s">Do treino ao palco, da obra ao evento: imagens com ponto de vista.</p>
+          </div>
+          <div className="port"><Image src={photos.vr.src} alt={photos.vr.alt} fill priority sizes="(max-width:760px) 92vw, 40vw" /></div>
+        </div>
+        <div className="hbar"><div className="acts">
+          <a className="btn" href="#work">Ver trabalhos ↓</a>
+          <a className="btn g" href={wa()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div></div>
+      </section>
+
+      <div className="strip" aria-hidden="true"><div className="tk">
+        {[0, 1].flatMap((r) => stripOrder.map((k) => {
+          const p = photos[k];
+          return <Image key={`${r}-${k}`} src={p.src} alt="" width={p.w} height={p.h} sizes="320px" style={{ width: "auto" }} />;
+        }))}
+      </div></div>
+
+      <section id="work" className="sec light" data-name="Trabalhos">
+        <div className="head"><h2 className="hd">Trabalhos<br />selecionados</h2><p>Clique em uma foto para ampliar.</p></div>
+        {projects.map((p) => (
+          <article className="proj" key={p.n}>
+            <div className="info"><span className="n">{p.n}</span><h3 className="hd">{p.title}</h3><p>{p.text}</p></div>
+            <div className="gal">
+              {p.items.map((it) => {
+                const ph = photos[it.k], idx = flat.indexOf(it);
+                return (
+                  <figure key={it.k} className={it.cls} data-c="ampliar" data-idx={idx} role="button" tabIndex={0} aria-label={`Ampliar foto: ${ph.alt}`}>
+                    <Image src={ph.src} alt={ph.alt} fill sizes="(max-width:760px) 92vw, 60vw" style={{ objectPosition: it.pos }} />
+                  </figure>
+                );
+              })}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section id="video" className="sec" data-name="Vídeo">
+        <div className="head" style={{ marginBottom: 0 }}><h2 className="hd">Vídeo</h2><p style={{ color: "var(--gray)", maxWidth: "34ch" }}>Reels em formato vertical. Abrem no Instagram.</p></div>
+        <div className="reels">
+          {reels.map((id, i) => (
+            <a key={id} className="reel" href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noopener noreferrer" data-c="assistir" aria-label={`Assistir reel ${i + 1} no Instagram`}>
+              <div className="play">{play}</div><small><span>Reel 0{i + 1}</span><span>Instagram ↗</span></small>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="serv" className="sec ivory" data-name="Serviços">
+        <h2 className="hd">Dois ofícios,<br />uma narrativa.</h2>
+        <div className="scols">
+          {Object.entries(services).map(([t, list], i) => (
+            <div key={t}><h3 className="hd"><span>0{i + 1}</span>{t}</h3><ul>{list.map((s) => <li key={s}>{s}</li>)}</ul></div>
+          ))}
+        </div>
+      </section>
+
+      <section id="about" className="sec" data-name="Sobre">
+        <div className="pic"><Image src={photos.vr.src} alt="Vinícius Raymond em retrato preto e branco" fill sizes="(max-width:760px) 92vw, 40vw" /></div>
+        <div>
+          <p className="eyebrow">Sobre</p>
+          <h2 className="hd">Quem está<br />atrás da lente</h2>
+          <p>Publicitário, redator e videomaker, com passagem por TV, redes sociais e comunicação institucional. Fotografia e vídeo para todo o estado de São Paulo.</p>
+          <div className="tags"><span>Esporte</span><span>Eventos &amp; moda</span><span>Obras</span><span>Institucional</span></div>
+        </div>
+      </section>
+
+      <section id="companies" className="sec light" data-name="Empresas">
+        <h2 className="hd" style={{ fontSize: "clamp(2.6rem,7vw,7rem)" }}>Empresas em<br />que trabalhei</h2>
+        <div className="cmp-grid">
+          {companies.map((c) => (
+            <div className="cmp" key={c.name}>
+              <div className="lg"><Image src={c.logo} alt={`Logotipo ${c.name}`} fill sizes="(max-width:760px) 45vw, 22vw" /></div>
+              <b>{c.name}</b>{c.meta && <span>{c.meta}</span>}
+            </div>
+          ))}
+        </div>
+        <p className="others">{otherCompanies}</p>
+      </section>
+
+      <section id="contact" className="sec" data-name="Contato">
+        <p className="eyebrow">Contato</p>
+        <h2 className="hd" style={{ marginTop: "2vh" }}>Bora fazer<br /><em>acontecer?</em></h2>
+        <div className="cg">
+          <div>
+            <a className="btn big" href={wa()} target="_blank" rel="noopener noreferrer" data-c="falar">WhatsApp {site.phoneLabel} ↗</a>
+            <p className="t">Disponível em todo o estado de São Paulo. Outras localidades, a combinar.</p>
+            <div className="clinks">
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer">@{site.instagram}</a>
+            </div>
+          </div>
+          <ContactForm />
+        </div>
+      </section>
+
+      <footer><span>© {new Date().getFullYear()} {site.name}</span><span>Foto &amp; Vídeo · SP, Brasil</span></footer>
+      <Lightbox photos={flat.map((it) => ({ src: photos[it.k].src, alt: photos[it.k].alt }))} />
+    </main>
+  );
+}
