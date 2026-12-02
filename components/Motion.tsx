@@ -44,7 +44,7 @@ export default function Motion() {
         .to(".world", { rotation: 0, duration: 0.45, ease: "elastic.out(1,.4)" }, 2.65);
 
       // Galeria: revelação suave + parallax interno
-      $$(".gal figure").forEach((f) => {
+      $$(".gal figure,.mini figure").forEach((f) => {
         gsap.from(f, { clipPath: "inset(14% 0 0 0)", opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: f, start: "top 88%" } });
         const img = f.querySelector("img");
         if (img) gsap.fromTo(img, { scale: 1.1, yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: f, scrub: true, start: "top bottom", end: "bottom top" } });

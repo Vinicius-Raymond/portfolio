@@ -25,8 +25,8 @@ npm run build && npm start   # teste de produção
 
 O envio roda no servidor (`app/api/contact/route.ts`); a chave nunca vai para o navegador. Há um campo oculto anti-spam (honeypot). Para reforço, adicione Cloudflare Turnstile ou rate limit depois.
 
-## Galeria (Supabase)
-A seção "Galeria completa" lê as fotos de um bucket **público** do Supabase Storage e atualiza sozinha a cada hora.
+## Galeria do Supabase (preparada, ainda não usada no site)
+O arquivo `lib/gallery.ts` sabe ler as fotos de um bucket **público** do Supabase Storage e atualiza sozinha a cada hora.
 1. Defina `SUPABASE_ANON_KEY` (chave anon do Supabase) e `SUPABASE_BUCKET` (e `SUPABASE_PREFIX`, se as fotos estiverem numa pasta).
 2. Para listar os arquivos, rode no SQL Editor do Supabase (troque o nome do bucket):
 ```sql
@@ -37,6 +37,9 @@ create policy "Listar portfolio" on storage.objects for select to anon using (bu
 { "foto-01.jpg": { "title": "Título", "description": "Descrição", "camera": "Canon EOS", "date": "2025-03-10" } }
 ```
 Sem a política do passo 2, o site usa as chaves do `metadata.json` como lista de fotos. Sem bucket, usa as fotos locais.
+
+## Seção "Para tudo tem um começo"
+Hoje mostra vídeos do YouTube: edite `legacyVideos` em `lib/content.ts` (id, segundo inicial e título). O player só carrega depois do clique.
 
 ## Onde editar
 - `lib/content.ts`: contato, projetos, serviços, reels, empresas.

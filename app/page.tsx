@@ -1,19 +1,24 @@
 import Image from "next/image";
 import { photos } from "@/lib/photos";
-import { site, wa, projects, stripOrder, reels, services, companies } from "@/lib/content";
-import { getGallery } from "@/lib/gallery";
+import { site, wa, projects, stripOrder, reels, legacyVideos, services, companies, type Item } from "@/lib/content";
+import YouTube from "@/components/YouTube";
 import Lightbox from "@/components/Lightbox";
 import ContactForm from "@/components/ContactForm";
 
-const flat = projects.flatMap((p) => p.items);
+const flat = projects.flatMap((p) => [...p.items, ...(p.mini ?? [])]);
+function Fig({ it, idx, sizes }: { it: Item; idx: number; sizes: string }) {
+  const ph = photos[it.k];
+  return (
+    <figure className={it.cls} data-c="ampliar" data-idx={idx} role="button" tabIndex={0} aria-label={`Ampliar foto: ${ph.alt}`}>
+      <Image src={ph.src} alt={ph.alt} fill sizes={sizes} style={{ objectPosition: it.pos }} />
+    </figure>
+  );
+}
 const play = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" /></svg>;
 const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: "Fotógrafo e videomaker", telephone: "+" + site.phone, email: site.email, url: site.url, areaServed: "Estado de São Paulo, Brasil", sameAs: [`https://instagram.com/${site.instagram}`] };
 
-const pat = ["t-b", "", "t-t", "", "t-w", "", "", "t-t", "t-w", "", "t-b", ""];
-export const revalidate = 3600;
 
-export default async function Home() {
-  const gallery = await getGallery();
+export default function Home() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -47,15 +52,9 @@ export default async function Home() {
         {projects.map((p) => (
           <article className="proj" key={p.n}>
             <div className="info"><span className="n">{p.n}</span><h3 className="hd">{p.title}</h3><p>{p.text}</p>{p.cta && <a className="cta-link" href="#contact">{p.cta} →</a>}</div>
-            <div className="gal">
-              {p.items.map((it) => {
-                const ph = photos[it.k], idx = flat.indexOf(it);
-                return (
-                  <figure key={it.k} className={it.cls} data-c="ampliar" data-idx={idx} role="button" tabIndex={0} aria-label={`Ampliar foto: ${ph.alt}`}>
-                    <Image src={ph.src} alt={ph.alt} fill sizes="(max-width:760px) 92vw, 60vw" style={{ objectPosition: it.pos }} />
-                  </figure>
-                );
-              })}
+            <div>
+              <div className="gal">{p.items.map((it) => <Fig key={it.k} it={it} idx={flat.indexOf(it)} sizes="(max-width:760px) 92vw, 60vw" />)}</div>
+              {p.mini && <div className="mini">{p.mini.map((it) => <Fig key={it.k} it={it} idx={flat.indexOf(it)} sizes="(max-width:760px) 46vw, 20vw" />)}</div>}
             </div>
           </article>
         ))}
@@ -81,16 +80,12 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="mosaic" className="sec" data-name="Galeria">
-        <p className="eyebrow">Portfólio completo</p>
+      <section id="legado" className="sec" data-name="Jornada">
+        <p className="eyebrow">Para tudo tem um começo</p>
         <h2 className="hd" style={{ marginTop: "2vh" }}>Cada história<br />no momento certo</h2>
-        <p className="vn" style={{ maxWidth: "52ch" }}>Experiência é saber estar presente na hora certa para registrar o que realmente importa. Estas são algumas das histórias que passaram pela minha lente.</p>
-        <div className="mosaic">
-          {gallery.map((g, j) => (
-            <figure key={g.src} className={`mt ${pat[j % pat.length]}`} data-c="ampliar" data-idx={flat.length + j} role="button" tabIndex={0} aria-label={`Ampliar foto: ${g.alt}`}>
-              <Image src={g.src} alt={g.alt} fill sizes="(max-width:760px) 50vw, 33vw" />
-            </figure>
-          ))}
+        <p className="vn" style={{ maxWidth: "58ch" }}>Antes das lentes de hoje vieram a redação, a TV e as redes sociais. Cada matéria, evento e vídeo foi um degrau na minha jornada: ensinou a observar com mais atenção, a cuidar de cada detalhe e a olhar de um jeito diferente para cada trabalho. Estes são os projetos que abriram caminho para o fotógrafo e videomaker que sou hoje.</p>
+        <div className="ytgrid">
+          {legacyVideos.map((v) => <YouTube key={v.id} id={v.id} start={v.start} title={v.title} />)}
         </div>
       </section>
 
@@ -100,7 +95,7 @@ export default async function Home() {
           <p className="eyebrow">Vinícius Raymond</p>
           <h2 className="hd">Quem está<br />atrás da lente</h2>
           <p>Publicitário, redator e videomaker, com passagem por TV, redes sociais e comunicação institucional. Fotografia e vídeo para todo o estado de São Paulo. Minha paixão pelo trabalho ganha vida pela câmera.</p>
-          <div className="tags"><span>Esporte</span><span>Eventos &amp; moda</span><span>Casamento</span><span>Publicidade</span><span>Obras</span><span>Institucional</span></div>
+          <div className="tags"><span>Esporte</span><span>Eventos &amp; moda</span><span>Publicidade</span><span>Gastronomia</span><span>Redes Sociais</span><span>Obras</span><span>Institucional</span></div>
         </div>
       </section>
 
@@ -133,7 +128,7 @@ export default async function Home() {
       </section>
 
       <footer><span>© {new Date().getFullYear()} {site.name}</span><span>Foto &amp; Vídeo · SP, Brasil</span></footer>
-      <Lightbox photos={[...flat.map((it) => ({ src: photos[it.k].src, alt: photos[it.k].alt })), ...gallery]} />
+      <Lightbox photos={flat.map((it) => ({ src: photos[it.k].src, alt: photos[it.k].alt }))} />
     </main>
   );
 }

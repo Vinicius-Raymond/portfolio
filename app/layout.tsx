@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Vinícius Raymond — Fotografia e vídeo em São Paulo",
   description: "Fotógrafo e videomaker em São Paulo. Esporte, eventos, moda e obras, em todo o estado.",
-  openGraph: { title: "Vinícius Raymond — Fotografia e vídeo", description: "Fotógrafo e videomaker em todo o estado de São Paulo.", images: ["/photos/hy2.jpg"], locale: "pt_BR", type: "website" },
+  openGraph: { title: "Vinícius Raymond — Fotografia e vídeo", description: "Fotógrafo e videomaker em todo o estado de São Paulo.", images: ["/photos/sp7.jpg"], locale: "pt_BR", type: "website" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#191A1C" };
 
