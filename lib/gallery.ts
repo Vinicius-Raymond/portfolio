@@ -24,7 +24,7 @@ export async function getGallery(): Promise<GItem[]> {
     try {
       const r = await fetch(`${BASE}/storage/v1/object/list/${BUCKET}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...(KEY ? { apikey: KEY, Authorization: `Bearer ${KEY}` } : {}) },
+        headers: { "Content-Type": "application/json", ...(KEY ? { apikey: KEY, ...(KEY.startsWith("eyJ") ? { Authorization: `Bearer ${KEY}` } : {}) } : {}) },
         body: JSON.stringify({ prefix: PREFIX, limit: 300, sortBy: { column: "name", order: "asc" } }),
         ...rev,
       });

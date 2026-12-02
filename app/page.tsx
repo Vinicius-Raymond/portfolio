@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { photos } from "@/lib/photos";
-import { site, wa, projects, stripOrder, reels, services, companies, otherCompanies } from "@/lib/content";
+import { site, wa, projects, stripOrder, reels, services, companies } from "@/lib/content";
 import { getGallery } from "@/lib/gallery";
 import Lightbox from "@/components/Lightbox";
 import ContactForm from "@/components/ContactForm";
@@ -43,10 +43,10 @@ export default async function Home() {
       </div></div>
 
       <section id="work" className="sec light" data-name="Trabalhos">
-        <div className="head"><h2 className="hd">Trabalhos<br />selecionados</h2><p>Clique em uma foto para ampliar.</p></div>
+        <div className="head"><h2 className="hd">Trabalhos<br />selecionados</h2></div>
         {projects.map((p) => (
           <article className="proj" key={p.n}>
-            <div className="info"><span className="n">{p.n}</span><h3 className="hd">{p.title}</h3><p>{p.text}</p></div>
+            <div className="info"><span className="n">{p.n}</span><h3 className="hd">{p.title}</h3><p>{p.text}</p>{p.cta && <a className="cta-link" href="#contact">{p.cta} →</a>}</div>
             <div className="gal">
               {p.items.map((it) => {
                 const ph = photos[it.k], idx = flat.indexOf(it);
@@ -62,7 +62,7 @@ export default async function Home() {
       </section>
 
       <section id="video" className="sec" data-name="Vídeo">
-        <div className="head" style={{ marginBottom: 0 }}><h2 className="hd">Vídeo</h2><p style={{ color: "var(--gray)", maxWidth: "34ch" }}>Reels em formato vertical. Abrem no Instagram.</p></div>
+        <div className="head" style={{ marginBottom: 0 }}><h2 className="hd">Vídeo</h2><p style={{ color: "var(--gray)", maxWidth: "34ch" }}>O próximo registro pode ser o seu novo capítulo.</p></div>
         <div className="reels">
           {reels.map((r, i) => (
             <a key={r.id} className="reel" href={`https://www.instagram.com/reel/${r.id}/`} target="_blank" rel="noopener noreferrer" data-c="assistir" aria-label={`Assistir reel ${i + 1} no Instagram`}>
@@ -83,8 +83,8 @@ export default async function Home() {
 
       <section id="mosaic" className="sec" data-name="Galeria">
         <p className="eyebrow">Portfólio completo</p>
-        <h2 className="hd" style={{ marginTop: "2vh" }}>Galeria<br />completa</h2>
-        <p className="vn">Clique em uma foto para ampliar.</p>
+        <h2 className="hd" style={{ marginTop: "2vh" }}>Cada história<br />no momento certo</h2>
+        <p className="vn" style={{ maxWidth: "52ch" }}>Experiência é saber estar presente na hora certa para registrar o que realmente importa. Estas são algumas das histórias que passaram pela minha lente.</p>
         <div className="mosaic">
           {gallery.map((g, j) => (
             <figure key={g.src} className={`mt ${pat[j % pat.length]}`} data-c="ampliar" data-idx={flat.length + j} role="button" tabIndex={0} aria-label={`Ampliar foto: ${g.alt}`}>
@@ -97,7 +97,7 @@ export default async function Home() {
       <section id="about" className="sec" data-name="Sobre">
         <div className="pic"><Image src={photos.vr.src} alt="Vinícius Raymond em retrato preto e branco" fill sizes="(max-width:760px) 92vw, 40vw" /></div>
         <div>
-          <p className="eyebrow">Sobre</p>
+          <p className="eyebrow">Minha paixão pelo trabalho ganha vida pela câmera</p>
           <h2 className="hd">Quem está<br />atrás da lente</h2>
           <p>Publicitário, redator e videomaker, com passagem por TV, redes sociais e comunicação institucional. Fotografia e vídeo para todo o estado de São Paulo.</p>
           <div className="tags"><span>Esporte</span><span>Eventos &amp; moda</span><span>Obras</span><span>Institucional</span></div>
@@ -114,7 +114,6 @@ export default async function Home() {
             </div>
           ))}
         </div>
-        <p className="others">{otherCompanies}</p>
       </section>
 
       <section id="contact" className="sec" data-name="Contato">

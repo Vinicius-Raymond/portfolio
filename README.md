@@ -27,7 +27,7 @@ O envio roda no servidor (`app/api/contact/route.ts`); a chave nunca vai para o 
 
 ## Galeria (Supabase)
 A seção "Galeria completa" lê as fotos de um bucket **público** do Supabase Storage e atualiza sozinha a cada hora.
-1. Defina `SUPABASE_BUCKET` (e `SUPABASE_PREFIX`, se as fotos estiverem numa pasta).
+1. Defina `SUPABASE_ANON_KEY` (chave anon do Supabase) e `SUPABASE_BUCKET` (e `SUPABASE_PREFIX`, se as fotos estiverem numa pasta).
 2. Para listar os arquivos, rode no SQL Editor do Supabase (troque o nome do bucket):
 ```sql
 create policy "Listar portfolio" on storage.objects for select to anon using (bucket_id = 'NOME_DO_BUCKET');
