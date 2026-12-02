@@ -47,7 +47,8 @@ export default function Motion() {
       $$(".gal figure,.mini figure").forEach((f) => {
         gsap.from(f, { clipPath: "inset(14% 0 0 0)", opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: f, start: "top 88%" } });
         const img = f.querySelector("img");
-        if (img) gsap.fromTo(img, { scale: 1.1, yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: f, scrub: true, start: "top bottom", end: "bottom top" } });
+        const k = f.closest(".mini") ? 0.5 : 1; // peças pequenas: parallax mais suave, para não cortar rostos
+        if (img) gsap.fromTo(img, { scale: 1 + 0.1 * k, yPercent: -4 * k }, { yPercent: 4 * k, ease: "none", scrollTrigger: { trigger: f, scrub: true, start: "top bottom", end: "bottom top" } });
       });
       // Mosaico: as fotos entram em sequência, levemente inclinadas, e a imagem de cada peça tem parallax
       gsap.set(".mt", { opacity: 0, y: 90, scale: 0.88, rotation: (i: number) => (i % 2 ? 4 : -4) });

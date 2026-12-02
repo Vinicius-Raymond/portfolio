@@ -11,17 +11,18 @@ export const wa = (text = "Olá, Vinícius! Vi seu portfólio e gostaria de conv
   `https://wa.me/${site.phone}?text=${encodeURIComponent(text)}`;
 
 // Para adicionar fotos: inclua em lib/photos.ts e referencie aqui (classes: f = largura total; a1 3:2, a2 4:5, a3 2:1).
+// pos = objectPosition do recorte (ex.: "50% 25%" mantém mais do topo, para não cortar cabeças).
 export type Item = { k: string; cls: string; pos?: string };
 export const projects: { n: string; title: string; text: string; cta?: string; items: Item[]; mini?: Item[] }[] = [
   { n: "01", title: "Esportes e Movimento", text: "Me sinto em casa registrando esforço, dedicação e superação. Cada treino carrega uma história, e estou sempre pronto para cobrir e registrar o movimento.", cta: "Vamos juntos criar em movimento",
     items: [{ k: "sp7", cls: "f a1" }, { k: "sp5", cls: "a2" }, { k: "sp2", cls: "a2" }],
-    mini: [{ k: "sp3", cls: "w" }, { k: "sp6", cls: "" }, { k: "sp1", cls: "" }, { k: "sp8", cls: "" }, { k: "sp4", cls: "" }, { k: "sp9", cls: "" }, { k: "sp10", cls: "" }] },
+    mini: [{ k: "sp3", cls: "w" }, { k: "sp6", cls: "" }, { k: "sp1", cls: "" }, { k: "sp8", cls: "" }, { k: "sp4", cls: "" }, { k: "sp9", cls: "" }, { k: "sp10", cls: "", pos: "50% 22%" }] },
   { n: "02", title: "Eventos Indoor e Outdoor", text: "Luz do palco, emoção ao vivo e um olhar atento ao que realmente importa em cada evento. Registro cada momento para que as memórias fiquem guardadas de forma especial.", cta: "Reviva e compartilhe seu evento pelo meu olhar",
     items: [{ k: "ev10", cls: "f a1" }, { k: "ev5", cls: "a2" }, { k: "ev3", cls: "a2" }],
-    mini: [{ k: "ev1", cls: "w" }, { k: "ev2", cls: "" }, { k: "ev11", cls: "" }, { k: "ev4", cls: "w" }, { k: "ev6", cls: "" }, { k: "ev7", cls: "" }, { k: "ev8", cls: "" }, { k: "ev9", cls: "" }, { k: "ev12", cls: "" }, { k: "ev13", cls: "" }] },
+    mini: [{ k: "ev1", cls: "w", pos: "50% 42%" }, { k: "ev2", cls: "" }, { k: "ev11", cls: "" }, { k: "ev4", cls: "w", pos: "50% 14%" }, { k: "ev6", cls: "", pos: "50% 25%" }, { k: "ev7", cls: "", pos: "50% 22%" }, { k: "ev8", cls: "", pos: "50% 20%" }, { k: "ev9", cls: "", pos: "50% 27%" }, { k: "ev12", cls: "" }, { k: "ev13", cls: "" }] },
   { n: "03", title: "Institucional e Comercial", text: "Do canteiro de obras à identidade da empresa: registro cada etapa do seu projeto, o trabalho das equipes, espaços e bastidores institucionais. Além de produzir materiais visuais para a comunicação da sua empresa, como cardápios e catálogos. Crie registros, acompanhe o crescimento dos seus projetos e promova sua marca com a essência dela, não com uma IA.", cta: "Vamos trabalhar juntos no seu projeto",
     items: [{ k: "ic14", cls: "f a1" }, { k: "ic13", cls: "a2" }, { k: "ic1", cls: "a2" }],
-    mini: [{ k: "ic6", cls: "w" }, { k: "ic3", cls: "" }, { k: "ic4", cls: "" }, { k: "ic9", cls: "" }, { k: "ic11", cls: "" }, { k: "ic2", cls: "" }, { k: "ic12", cls: "" }, { k: "ic5", cls: "" }, { k: "ic10", cls: "" }, { k: "ic7", cls: "" }, { k: "ic8", cls: "" }] },
+    mini: [{ k: "ic6", cls: "w", pos: "50% 60%" }, { k: "ic3", cls: "" }, { k: "ic4", cls: "" }, { k: "ic9", cls: "" }, { k: "ic11", cls: "" }, { k: "ic2", cls: "" }, { k: "ic12", cls: "" }, { k: "ic5", cls: "" }, { k: "ic10", cls: "" }, { k: "ic7", cls: "" }, { k: "ic8", cls: "" }] },
 ];
 
 export const stripOrder = ["sp7", "ev9", "ic14", "ev4", "ic13", "sp1", "ev5", "ic11", "ic4"];
