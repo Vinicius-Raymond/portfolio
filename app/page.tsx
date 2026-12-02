@@ -97,15 +97,15 @@ export default async function Home() {
       <section id="about" className="sec" data-name="Sobre">
         <div className="pic"><Image src={photos.vr.src} alt="Vinícius Raymond em retrato preto e branco" fill sizes="(max-width:760px) 92vw, 40vw" /></div>
         <div>
-          <p className="eyebrow">Minha paixão pelo trabalho ganha vida pela câmera</p>
+          <p className="eyebrow">Vinícius Raymond</p>
           <h2 className="hd">Quem está<br />atrás da lente</h2>
-          <p>Publicitário, redator e videomaker, com passagem por TV, redes sociais e comunicação institucional. Fotografia e vídeo para todo o estado de São Paulo.</p>
-          <div className="tags"><span>Esporte</span><span>Eventos &amp; moda</span><span>Obras</span><span>Institucional</span></div>
+          <p>Publicitário, redator e videomaker, com passagem por TV, redes sociais e comunicação institucional. Fotografia e vídeo para todo o estado de São Paulo. Minha paixão pelo trabalho ganha vida pela câmera.</p>
+          <div className="tags"><span>Esporte</span><span>Eventos &amp; moda</span><span>Casamento</span><span>Publicidade</span><span>Obras</span><span>Institucional</span></div>
         </div>
       </section>
 
       <section id="companies" className="sec light" data-name="Empresas">
-        <h2 className="hd" style={{ fontSize: "clamp(2.6rem,7vw,7rem)" }}>Empresas em<br />que trabalhei</h2>
+        <h2 className="hd">Empresas em<br />que trabalhei</h2>
         <div className="cmp-grid">
           {companies.map((c) => (
             <div className="cmp" key={c.name}>

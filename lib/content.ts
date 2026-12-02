@@ -13,11 +13,11 @@ export const wa = (text = "Olá, Vinícius! Vi seu portfólio e gostaria de conv
 // Para adicionar fotos: inclua em lib/photos.ts e referencie aqui (classes: f = largura total; a1 3:2, a2 4:5, a3 2:1).
 export type Item = { k: string; cls: string; pos?: string };
 export const projects: { n: string; title: string; text: string; cta?: string; items: Item[] }[] = [
-  { n: "01", title: "Esporte & fitness", text: "Me sinto em casa registrando esforço, dedicação e superação. Cada treino carrega uma história, e estou sempre pronto para cobrir o seu evento esportivo.",
+  { n: "01", title: "Esporte & fitness", text: "Me sinto em casa registrando esforço, dedicação e superação. Cada treino carrega uma história, e estou sempre pronto para cobrir o seu evento esportivo.", cta: "Quero registrar o meu evento esportivo",
     items: [{ k: "hy1", cls: "f a1" }, { k: "hy2", cls: "f a1" }] },
-  { n: "02", title: "Eventos & moda", text: "Luz do palco, emoção ao vivo e um olhar atento ao que realmente importa em cada evento. Registro cada momento para que as memórias fiquem guardadas de forma especial.",
+  { n: "02", title: "Eventos & moda", text: "Luz do palco, emoção ao vivo e um olhar atento ao que realmente importa em cada evento. Registro cada momento para que as memórias fiquem guardadas de forma especial.", cta: "Quero registrar o meu evento",
     items: [{ k: "mi1", cls: "f a1" }, { k: "mi2", cls: "a2" }, { k: "mi3", cls: "a2" }] },
-  { n: "03", title: "Obras & institucional", text: "Crie registros e acompanhe o crescimento dos seus projetos. Da primeira estrutura à inauguração, cada etapa da obra vira memória e prova do seu trabalho.", cta: "Quero registrar o meu projeto",
+  { n: "03", title: "Obras & institucional", text: "Do canteiro de obras à identidade da empresa: registro cada etapa da construção, mas também equipes, espaços e bastidores institucionais. Crie registros e acompanhe o crescimento dos seus projetos e da sua marca.", cta: "Quero registrar o meu projeto",
     items: [{ k: "ob3", cls: "f a3" }, { k: "ob1", cls: "a1" }, { k: "ob2", cls: "a1" }, { k: "ob4", cls: "f a1", pos: "50% 40%" }] },
 ];
 
