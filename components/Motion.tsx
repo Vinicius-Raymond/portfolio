@@ -49,6 +49,10 @@ export default function Motion() {
         const img = f.querySelector("img");
         if (img) gsap.fromTo(img, { scale: 1.1, yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: f, scrub: true, start: "top bottom", end: "bottom top" } });
       });
+      // Mosaico: as fotos entram em sequência, levemente inclinadas, e a imagem de cada peça tem parallax
+      gsap.set(".mt", { opacity: 0, y: 90, scale: 0.88, rotation: (i: number) => (i % 2 ? 4 : -4) });
+      ScrollTrigger.batch(".mt", { start: "top 92%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, scale: 1, rotation: 0, stagger: 0.09, duration: 1, ease: "power3.out", overwrite: true }) });
+      $$(".mt").forEach((t) => { const im = t.querySelector("img"); if (im) gsap.fromTo(im, { scale: 1.15, yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: t, scrub: true, start: "top bottom", end: "bottom top" } }); });
       $$(".info,.reel,.scols>div,#about .pic,.cmp").forEach((e) => gsap.from(e, { y: 50, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: e, start: "top 90%" } }));
       $$("h2").forEach((e) => gsap.from(e, { yPercent: 30, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: e, start: "top 88%" } }));
     });

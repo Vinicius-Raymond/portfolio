@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-type P = { src: string; alt: string };
+type P = { src: string; alt: string; title?: string; desc?: string; camera?: string; date?: string };
 
 export default function Lightbox({ photos }: { photos: P[] }) {
   const [i, setI] = useState<number | null>(null);
@@ -42,6 +42,9 @@ export default function Lightbox({ photos }: { photos: P[] }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={p.src} alt={p.alt} />
       <button className="nx" aria-label="Próxima" onClick={() => setI((i + 1) % n)}>›</button>
+      {(p.title || p.desc || p.camera || p.date) && (
+        <div className="cap2">{p.title && <b>{p.title}</b>}{p.desc && <p>{p.desc}</p>}<small>{[p.camera, p.date].filter(Boolean).join(" · ")}</small></div>
+      )}
     </div>
   );
 }

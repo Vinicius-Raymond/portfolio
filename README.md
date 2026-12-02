@@ -25,9 +25,23 @@ npm run build && npm start   # teste de produção
 
 O envio roda no servidor (`app/api/contact/route.ts`); a chave nunca vai para o navegador. Há um campo oculto anti-spam (honeypot). Para reforço, adicione Cloudflare Turnstile ou rate limit depois.
 
+## Galeria (Supabase)
+A seção "Galeria completa" lê as fotos de um bucket **público** do Supabase Storage e atualiza sozinha a cada hora.
+1. Defina `SUPABASE_BUCKET` (e `SUPABASE_PREFIX`, se as fotos estiverem numa pasta).
+2. Para listar os arquivos, rode no SQL Editor do Supabase (troque o nome do bucket):
+```sql
+create policy "Listar portfolio" on storage.objects for select to anon using (bucket_id = 'NOME_DO_BUCKET');
+```
+3. Metadados (opcional): suba um `metadata.json` no bucket. Ao ampliar a foto, aparecem título, descrição, câmera e data:
+```json
+{ "foto-01.jpg": { "title": "Título", "description": "Descrição", "camera": "Canon EOS", "date": "2025-03-10" } }
+```
+Sem a política do passo 2, o site usa as chaves do `metadata.json` como lista de fotos. Sem bucket, usa as fotos locais.
+
 ## Onde editar
 - `lib/content.ts`: contato, projetos, serviços, reels, empresas.
 - `lib/photos.ts` + `public/photos/`: fotos (substitua pelos originais; o Next otimiza para WebP/AVIF).
+- `public/reels/`: capas dos reels (r1 a r6, na ordem).
 - `public/logos/`: logotipos das empresas.
 - `app/globals.css`: estilos e cores (variáveis no topo).
 - `components/Motion.tsx`: toda a animação (hero 180°, parallax, cursor, barra do celular).

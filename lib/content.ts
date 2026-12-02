@@ -23,11 +23,14 @@ export const projects: { n: string; title: string; text: string; items: Item[] }
 
 export const stripOrder = ["hy1", "mi2", "ob1", "mi1", "ob4", "hy2", "mi3", "ob2", "ob3"];
 
-// Capas dos reels em public/reels. Troque por frames em maior resolução quando houver.
+// Capas dos reels em public/reels (r1..r6, na ordem de exibição).
 export const reels = [
-  { id: "CX1WaojF4FU", cover: "/reels/r1.jpg", alt: "Copo com cobertura de chocolate e etiqueta Açaí da Barra" },
-  { id: "CXOpfM6F2KK", cover: "/reels/r2.jpg", alt: "Caixa com quatro donuts de coberturas variadas" },
-  { id: "CWJk3GDFX8Y", cover: "/reels/r3.jpg", alt: "Vinícius Raymond segurando um microfone em um galpão" },
+  { id: "DfIas_Phqb4", cover: "/reels/r1.jpg", alt: "Homem de camisa preta falando diante de um painel da UNIGRUPOFAEF Marília" },
+  { id: "DGO0-zdRUM4", cover: "/reels/r2.jpg", alt: "Mulher de blazer branco ao lado de um equipamento Liftera Black" },
+  { id: "DgLC_q2BOcy", cover: "/reels/r3.jpg", alt: "Vista aérea de condensadores de ar-condicionado em uma obra" },
+  { id: "CX1WaojF4FU", cover: "/reels/r4.jpg", alt: "Copo com cobertura de chocolate e etiqueta Açaí da Barra" },
+  { id: "CXOpfM6F2KK", cover: "/reels/r5.jpg", alt: "Caixa com quatro donuts de coberturas variadas" },
+  { id: "CWJk3GDFX8Y", cover: "/reels/r6.jpg", alt: "Vinícius Raymond segurando um microfone em um galpão" },
 ];
 
 export const services = {

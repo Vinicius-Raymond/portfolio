@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { photos } from "@/lib/photos";
 import { site, wa, projects, stripOrder, reels, services, companies, otherCompanies } from "@/lib/content";
+import { getGallery } from "@/lib/gallery";
 import Lightbox from "@/components/Lightbox";
 import ContactForm from "@/components/ContactForm";
 
@@ -8,7 +9,11 @@ const flat = projects.flatMap((p) => p.items);
 const play = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" /></svg>;
 const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: "Fotógrafo e videomaker", telephone: "+" + site.phone, email: site.email, url: site.url, areaServed: "Estado de São Paulo, Brasil", sameAs: [`https://instagram.com/${site.instagram}`] };
 
-export default function Home() {
+const pat = ["t-b", "", "t-t", "", "t-w", "", "", "t-t", "t-w", "", "t-b", ""];
+export const revalidate = 3600;
+
+export default async function Home() {
+  const gallery = await getGallery();
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -20,7 +25,7 @@ export default function Home() {
               <p className="eyebrow">Fotógrafo &amp; videomaker · São Paulo</p>
               <h1 className="hd"><span>Vinícius</span><span className="o">Raymond</span></h1>
             </div>
-            <p className="s">Do treino ao palco, da obra ao evento: imagens com ponto de vista.</p>
+            <p className="s">Do treino ao palco, da obra ao evento: história com um ponto de vista diferenciado.</p>
           </div>
           <div className="port"><Image src={photos.vr.src} alt={photos.vr.alt} fill priority sizes="(max-width:760px) 92vw, 40vw" /></div>
         </div>
@@ -76,6 +81,19 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="mosaic" className="sec" data-name="Galeria">
+        <p className="eyebrow">Portfólio completo</p>
+        <h2 className="hd" style={{ marginTop: "2vh" }}>Galeria<br />completa</h2>
+        <p className="vn">Clique em uma foto para ampliar.</p>
+        <div className="mosaic">
+          {gallery.map((g, j) => (
+            <figure key={g.src} className={`mt ${pat[j % pat.length]}`} data-c="ampliar" data-idx={flat.length + j} role="button" tabIndex={0} aria-label={`Ampliar foto: ${g.alt}`}>
+              <Image src={g.src} alt={g.alt} fill sizes="(max-width:760px) 50vw, 33vw" />
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <section id="about" className="sec" data-name="Sobre">
         <div className="pic"><Image src={photos.vr.src} alt="Vinícius Raymond em retrato preto e branco" fill sizes="(max-width:760px) 92vw, 40vw" /></div>
         <div>
@@ -116,7 +134,7 @@ export default function Home() {
       </section>
 
       <footer><span>© {new Date().getFullYear()} {site.name}</span><span>Foto &amp; Vídeo · SP, Brasil</span></footer>
-      <Lightbox photos={flat.map((it) => ({ src: photos[it.k].src, alt: photos[it.k].alt }))} />
+      <Lightbox photos={[...flat.map((it) => ({ src: photos[it.k].src, alt: photos[it.k].alt })), ...gallery]} />
     </main>
   );
 }
