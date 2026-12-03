@@ -48,10 +48,12 @@ export const services = {
 
 // Cargos e períodos só onde constam no currículo. Complete os demais quando o Vinícius confirmar.
 export const companies = [
-  { name: "TV TEM", logo: "/logos/tem.png", meta: "2022" },
-  { name: "Solutudo", logo: "/logos/solutudo.png", meta: "2021 – 2022" },
-  { name: "APA Espaço Potencial", logo: "/logos/apa.png", meta: "" },
-  { name: "FAIP Marília/SP", logo: "/logos/faip.png", meta: "" },
-  { name: "Jornal O Dia", logo: "/logos/odia.png", meta: "2019" },
-  { name: "Diocese de Marília", logo: "/logos/diocese.png", meta: "2020 – 2021" },
+  { name: "Boulevard Marília Shopping", logo: "/logos/boulevard.png" },
+  { name: "Hyrox Box1 Marília", logo: "/logos/box1.png" },
+  { name: "TV TEM", logo: "/logos/tem.png" },
+  { name: "Solutudo", logo: "/logos/solutudo.png" },
+  { name: "APA Espaço Potencial", logo: "/logos/apa.png" },
+  { name: "FAIP Marília/SP", logo: "/logos/faip.png" },
+  { name: "Jornal O Dia", logo: "/logos/odia.png" },
+  { name: "Diocese de Marília", logo: "/logos/diocese.png" },
 ];

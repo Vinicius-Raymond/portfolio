@@ -105,7 +105,7 @@ export default function Home() {
           {companies.map((c) => (
             <div className="cmp" key={c.name}>
               <div className="lg"><Image src={c.logo} alt={`Logotipo ${c.name}`} fill sizes="(max-width:760px) 45vw, 22vw" /></div>
-              <b>{c.name}</b>{c.meta && <span>{c.meta}</span>}
+              <b>{c.name}</b>
             </div>
           ))}
         </div>
