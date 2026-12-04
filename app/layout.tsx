@@ -7,11 +7,23 @@ import Motion from "@/components/Motion";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-bricolage", display: "swap" });
 
+const title = "Vinícius Raymond | Fotógrafo e Videomaker em São Paulo";
+const description = "Fotografia e vídeo para esportes, eventos, moda, gastronomia, publicidade e obras em todo o estado de São Paulo. Veja o portfólio e peça seu orçamento pelo WhatsApp.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Vinícius Raymond — Fotografia e vídeo em São Paulo",
-  description: "Fotógrafo e videomaker em São Paulo. Esporte, eventos, moda e obras, em todo o estado.",
-  openGraph: { title: "Vinícius Raymond — Fotografia e vídeo", description: "Fotógrafo e videomaker em todo o estado de São Paulo.", images: ["/photos/sp7.jpg"], locale: "pt_BR", type: "website" },
+  title: { default: title, template: "%s | Vinícius Raymond" },
+  description,
+  applicationName: "Vinícius Raymond",
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  keywords: ["fotógrafo", "videomaker", "fotografia de eventos", "fotografia esportiva", "vídeo institucional", "fotografia gastronômica", "fotografia de obras", "São Paulo", "Marília"],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 } },
+  openGraph: { type: "website", url: "/", siteName: "Vinícius Raymond", title, description, locale: "pt_BR" },
+  twitter: { card: "summary_large_image", title, description },
+  verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION },
+  formatDetection: { telephone: false },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#191A1C" };
 

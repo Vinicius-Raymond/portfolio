@@ -41,6 +41,11 @@ Sem a política do passo 2, o site usa as chaves do `metadata.json` como lista d
 ## Seção "Para tudo tem um começo"
 Hoje mostra vídeos do YouTube: edite `legacyVideos` em `lib/content.ts` (id, segundo inicial e título). O player só carrega depois do clique.
 
+## SEO e Google Search Console
+- Defina `NEXT_PUBLIC_SITE_URL` com o domínio final (canonical, sitemap e Open Graph dependem dele).
+- O site gera sozinho: `/sitemap.xml`, `/robots.txt`, imagem de compartilhamento (Open Graph/Twitter), ícones e dados estruturados (JSON-LD).
+- Verificação no Search Console por meta tag: coloque o valor de `content` em `NEXT_PUBLIC_GSC_VERIFICATION`, faça Redeploy e clique em Verificar. Depois, em **Sitemaps**, envie `sitemap.xml`.
+
 ## Onde editar
 - `lib/content.ts`: contato, projetos, serviços, reels, empresas.
 - `lib/photos.ts` + `public/photos/`: fotos (substitua pelos originais; o Next otimiza para WebP/AVIF).

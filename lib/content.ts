@@ -4,7 +4,8 @@ export const site = {
   phoneLabel: "(11) 97275-0889",
   email: "viniciusraymond97@gmail.com",
   instagram: "viniciusraymond97",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // URL canônica: NEXT_PUBLIC_SITE_URL (domínio final) > domínio de produção da Vercel > localhost.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
 };
 
 export const wa = (text = "Olá, Vinícius! Vi seu portfólio e gostaria de conversar sobre um projeto.") =>

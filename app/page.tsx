@@ -15,7 +15,20 @@ function Fig({ it, idx, sizes }: { it: Item; idx: number; sizes: string }) {
   );
 }
 const play = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" /></svg>;
-const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: "Fotógrafo e videomaker", telephone: "+" + site.phone, email: site.email, url: site.url, areaServed: "Estado de São Paulo, Brasil", sameAs: [`https://instagram.com/${site.instagram}`] };
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: "Vinícius Raymond — Fotografia e Vídeo", inLanguage: "pt-BR" },
+    { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, jobTitle: "Fotógrafo e videomaker", url: site.url, image: `${site.url}/photos/vinicius.jpg`, email: site.email, telephone: "+" + site.phone, sameAs: [`https://instagram.com/${site.instagram}`] },
+    {
+      "@type": "ProfessionalService", "@id": `${site.url}/#service`, name: "Vinícius Raymond — Fotografia e Vídeo", url: site.url, image: `${site.url}/photos/sp7.jpg`,
+      telephone: "+" + site.phone, email: site.email, founder: { "@id": `${site.url}/#person` },
+      areaServed: { "@type": "AdministrativeArea", name: "Estado de São Paulo", containedInPlace: { "@type": "Country", name: "Brasil" } },
+      serviceType: Object.keys(services),
+      hasOfferCatalog: { "@type": "OfferCatalog", name: "Serviços", itemListElement: Object.entries(services).map(([t, list]) => ({ "@type": "OfferCatalog", name: t, itemListElement: list.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s } })) })) },
+    },
+  ],
+};
 
 
 export default function Home() {
@@ -28,7 +41,7 @@ export default function Home() {
           <div className="txt">
             <div>
               <p className="eyebrow">Fotógrafo &amp; videomaker · São Paulo</p>
-              <h1 className="hd"><span>Vinícius</span><span className="o">Raymond</span></h1>
+              <h1 className="hd"><span className="sr-only">Fotógrafo e videomaker em São Paulo: </span><span>Vinícius</span><span className="o">Raymond</span></h1>
             </div>
             <p className="s">Do treino ao palco, da obra ao evento: história com um ponto de vista diferenciado.</p>
           </div>
